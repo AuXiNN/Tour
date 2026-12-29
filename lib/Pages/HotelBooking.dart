@@ -540,40 +540,13 @@ class _BookingScreenState extends State<BookingScreen> {
 
                     // Check if payment data is valid
                     if (_validatePaymentData()) {
-                      // Payment data is valid, proceed with saving
-                      var userData = {
-                        'hotelId': widget.hotelId,
-                        'roomType': widget.roomType,
-                        'adults': adultsController.text,
-                        'children': childrenController.text,
-                        'entryDate': selectedEntryDate,
-                        'exitDate': selectedExitDate,
-                        'firstName': firstNameController.text,
-                        'lastName': lastNameController.text,
-                        'email': emailController.text,
-                        'phone': phoneController.text,
-                        'paymentMethod': 'Visa',
-                        'visaPayment': {
-                          'cardNumber': cardNumberController.text,
-                          'expiryDate': expiryDateController.text,
-                          'cvv': cvvController.text,
-                        },
-                      };
-
-                      try {
-                        await FirebaseFirestore.instance
-                            .collection('bookingrooms')
-                            .add(userData);
-                        Navigator.pop(
-                            context); // Close the modal after saving data
-                      } catch (e) {
-                        print('Error uploading user data: $e');
-                      }
+                      // Card details are never written to the database.
+                      Navigator.pop(context);
                     } else {
                       // Payment data is invalid, show error message or handle accordingly
                     }
                   },
-                  child: const Text('Save Payment Data'),
+                  child: const Text('Confirm Card'),
                 ),
               ],
             ),
@@ -668,15 +641,6 @@ class _BookingScreenState extends State<BookingScreen> {
                     'price': calculateTotalPrice(),
                     // Add other required fields
                   };
-                  if (paymentMethod) {
-                    userData.addAll({
-                      'visaPayment': {
-                        'cardNumber': cardNumberController.text,
-                        'expiryDate': expiryDateController.text,
-                        'cvv': cvvController.text,
-                      },
-                    });
-                  }
 
                   await FirebaseFirestore.instance
                       .collection('Users')
