@@ -4,7 +4,7 @@ import 'package:tour/AppColors/colors.dart';
 import 'package:tour/Pages/FavoriteList.dart';
 import 'package:tour/Pages/ProfilePage.dart';
 import 'package:tour/Pages/homepage.dart';
-import 'package:tour/Pages/Login.dart'; // Import your Login page
+import 'package:tour/Pages/login.dart'; // Import your Login page
 import 'package:firebase_auth/firebase_auth.dart'; // Import Firebase Auth
 
 class BottomNav extends StatefulWidget {

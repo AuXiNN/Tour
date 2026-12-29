@@ -800,7 +800,7 @@ class HotelDetailsScreen extends StatelessWidget {
                                   }
                                 },
                                 style: ElevatedButton.styleFrom(
-                                  primary: const Color(
+                                  backgroundColor: const Color(
                                       0xFF3A1B0F), // Background color
                                 ),
                                 child: const Text(
